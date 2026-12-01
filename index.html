@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STARK HUB v6 — JARVIS · FRIDAY · VERONICA · EDITH</title>
+  <title>STARK HUB v8 — JARVIS · FRIDAY · VERONICA · EDITH</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -43,7 +43,7 @@
         <div class="flex items-center gap-2 flex-wrap">
           <span id="sync-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400"></span>
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">STARK HUB</h1>
-          <span id="sync-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-medium">v6 · Live Sync</span>
+          <span id="sync-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-medium">v8 · Live Sync</span>
         </div>
         <p class="text-xs text-slate-400 mt-0.5">Chandra Aldofa (1023809 · MADSAP) — Bridge STARK CORE</p>
       </div>
@@ -327,51 +327,47 @@
 
     const PROMO_WEEKS = {
       W1: {
-        total: 'Rp 69.251',
         items: [
-          { day: 'Senin', menu: 'KFC (Indodana)', price: 'Rp 15.000', note: 'HP utama · Reset Senin' },
-          { day: 'Selasa', menu: 'Gacoan 8k', price: 'Rp 8.000', note: 'HP utama' },
-          { day: 'Rabu', menu: 'Indomie + Point (Rp1)', price: 'Rp 3.001', note: 'HP utama · Cek Rp1 (fallback 50% = Rp15.500)' },
-          { day: 'Kamis', menu: 'HokBen (Yup)', price: 'Rp 10.500', note: 'HP utama · Hoka 1' },
-          { day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 'Rp 10.000', note: 'HP utama · GoPay NEXT Free Friday' },
-          { day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 'Rp 8.000', note: 'Tab' },
-          { day: 'Minggu', menu: 'HokBen (ShopeeVIP)', price: 'Rp 14.750', note: 'HP utama · 50%' }
+          { id: 'W1-1', day: 'Senin', menu: 'KFC (Indodana)', price: 15000, note: 'HP utama · Reset Senin' },
+          { id: 'W1-2', day: 'Selasa', menu: 'Gacoan 8k', price: 8000, note: 'HP utama' },
+          { id: 'W1-3', day: 'Rabu', menu: 'Indomie + Point (Rp1)', price: 3001, note: 'HP utama · Cek Rp1 (cadangan 50% = Rp15.500)' },
+          { id: 'W1-4', day: 'Kamis', menu: 'HokBen (Yup)', price: 10500, note: 'HP utama · Hoka 1' },
+          { id: 'W1-5', day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 10000, note: 'HP utama · GoPay NEXT Free Friday' },
+          { id: 'W1-6', day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 8000, note: 'Tab' },
+          { id: 'W1-7', day: 'Minggu', menu: 'HokBen (ShopeeVIP)', price: 14750, note: 'HP utama · 50%' }
         ]
       },
       W2: {
-        total: 'Rp 79.600',
         items: [
-          { day: 'Senin', menu: 'KFC (Yup)', price: 'Rp 14.850', note: 'HP utama · Voucher 15k + 1% cb' },
-          { day: 'Selasa', menu: 'Gacoan 8k', price: 'Rp 8.000', note: 'HP utama' },
-          { day: 'Rabu', menu: 'Indomie + Point (50%)', price: 'Rp 15.500', note: 'HP utama · Fallback Rp1' },
-          { day: 'Kamis', menu: 'HokBen (ShopeeVIP Tab)', price: 'Rp 14.750', note: 'Tab · 50%' },
-          { day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 'Rp 10.000', note: 'HP utama · GoPay NEXT' },
-          { day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 'Rp 8.000', note: 'Tab' },
-          { day: 'Minggu', menu: 'HokBen (Yup Tab)', price: 'Rp 10.500', note: 'Tab · Yup Tab' }
+          { id: 'W2-1', day: 'Senin', menu: 'KFC (Yup)', price: 14850, note: 'HP utama · Voucher 15k + 1% cb' },
+          { id: 'W2-2', day: 'Selasa', menu: 'Gacoan 8k', price: 8000, note: 'HP utama' },
+          { id: 'W2-3', day: 'Rabu', menu: 'Indomie + Point (50%)', price: 15500, note: 'HP utama · Cadangan Rp1' },
+          { id: 'W2-4', day: 'Kamis', menu: 'HokBen (ShopeeVIP Tab)', price: 14750, note: 'Tab · 50%' },
+          { id: 'W2-5', day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 10000, note: 'HP utama · GoPay NEXT' },
+          { id: 'W2-6', day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 8000, note: 'Tab' },
+          { id: 'W2-7', day: 'Minggu', menu: 'HokBen (Yup Tab)', price: 10500, note: 'Tab · Yup Tab' }
         ]
       },
       W3: {
-        total: 'Rp 55.851',
         items: [
-          { day: 'Senin', menu: 'KFC (Yup Tab)', price: 'Rp 14.850', note: 'Tab' },
-          { day: 'Selasa', menu: 'Gacoan 8k', price: 'Rp 8.000', note: 'HP utama' },
-          { day: 'Rabu', menu: 'Indomie + Point (Rp1 Tab)', price: 'Rp 3.001', note: 'Tab · Rp1 Tab' },
-          { day: 'Kamis', menu: 'Freeday', price: 'Rp 0', note: 'Istirahat limit' },
-          { day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 'Rp 10.000', note: 'HP utama' },
-          { day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 'Rp 8.000', note: 'Tab' },
-          { day: 'Minggu', menu: 'Nasgor', price: 'Rp 12.000', note: 'HP utama' }
+          { id: 'W3-1', day: 'Senin', menu: 'KFC (Yup Tab)', price: 14850, note: 'Tab' },
+          { id: 'W3-2', day: 'Selasa', menu: 'Gacoan 8k', price: 8000, note: 'HP utama' },
+          { id: 'W3-3', day: 'Rabu', menu: 'Indomie + Point (Rp1 Tab)', price: 3001, note: 'Tab · Rp1 Tab' },
+          { id: 'W3-4', day: 'Kamis', menu: 'Freeday', price: 0, note: 'Istirahat limit' },
+          { id: 'W3-5', day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 10000, note: 'HP utama' },
+          { id: 'W3-6', day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 8000, note: 'Tab' },
+          { id: 'W3-7', day: 'Minggu', menu: 'Nasgor', price: 12000, note: 'HP utama' }
         ]
       },
       W4: {
-        total: 'Rp 53.502',
         items: [
-          { day: 'Senin', menu: 'Freeday', price: 'Rp 0', note: 'Istirahat limit' },
-          { day: 'Selasa', menu: 'Gacoan 8k', price: 'Rp 8.000', note: 'HP utama' },
-          { day: 'Rabu', menu: 'Indomie + Point (50% Tab)', price: 'Rp 15.500', note: 'Tab · 50% Tab' },
-          { day: 'Kamis', menu: "2x Roti'O (HP + Tab)", price: 'Rp 2', note: 'HP + Tab · Rp1 / SeaBank 0 (1–12 Des)' },
-          { day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 'Rp 10.000', note: 'HP utama' },
-          { day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 'Rp 8.000', note: 'Tab' },
-          { day: 'Minggu', menu: 'Nasgor', price: 'Rp 12.000', note: 'HP utama' }
+          { id: 'W4-1', day: 'Senin', menu: 'Freeday', price: 0, note: 'Istirahat limit' },
+          { id: 'W4-2', day: 'Selasa', menu: 'Gacoan 8k', price: 8000, note: 'HP utama' },
+          { id: 'W4-3', day: 'Rabu', menu: 'Indomie + Point (50% Tab)', price: 15500, note: 'Tab · 50% Tab' },
+          { id: 'W4-4', day: 'Kamis', menu: "2x Roti'O (HP + Tab)", price: 2, note: 'HP + Tab · Rp1 / SeaBank 0 (1–12 Des)' },
+          { id: 'W4-5', day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 10000, note: 'HP utama' },
+          { id: 'W4-6', day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 8000, note: 'Tab' },
+          { id: 'W4-7', day: 'Minggu', menu: 'Nasgor', price: 12000, note: 'HP utama' }
         ]
       }
     };
@@ -438,6 +434,7 @@
     };
 
     const STORAGE_KEY_TASKS = 'stark_hub_tasks_v6';
+    const STORAGE_KEY_PROMO_DONE = 'stark_hub_promo_done_v1';
     const STORAGE_KEY_CSV = 'stark_hub_csv_url_v2';
     let currentFilter = 'ALL';
     let currentPreviewAi = 'FRIDAY';
@@ -460,6 +457,7 @@
     }
 
     let tasks = safeGetStorage(STORAGE_KEY_TASKS, DEFAULT_DATA.tasks);
+    let promoDone = safeGetStorage(STORAGE_KEY_PROMO_DONE, {});
 
     function escapeHtml(str) {
       return String(str)
@@ -502,6 +500,16 @@
       document.body.removeChild(ta);
     }
 
+    function formatRp(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function togglePromoDone(itemId) {
+      promoDone[itemId] = !promoDone[itemId];
+      safeSetStorage(STORAGE_KEY_PROMO_DONE, promoDone);
+      selectPromoWeek(currentPromoWeek);
+    }
+
     function selectPromoWeek(weekKey) {
       currentPromoWeek = weekKey;
       document.querySelectorAll('.promo-week-btn').forEach(btn => {
@@ -511,16 +519,28 @@
           : 'promo-week-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#0b0f17] text-slate-300 border border-[#1f293d]';
       });
       const data = PROMO_WEEKS[weekKey];
-      document.getElementById('promo-week-total').textContent = `Total ${weekKey}: ${data.total}`;
-      document.getElementById('promo-week-list').innerHTML = data.items.map(it => `
-        <div class="py-2.5 flex items-center justify-between gap-3">
-          <div>
-            <p class="text-xs font-semibold text-white">${escapeHtml(it.day)} · <span class="text-amber-300">${escapeHtml(it.menu)}</span></p>
-            <p class="text-[11px] text-slate-400">${escapeHtml(it.note)}</p>
+      const usedWeek = data.items.reduce((sum, it) => sum + (promoDone[it.id] ? it.price : 0), 0);
+      const planWeek = data.items.reduce((sum, it) => sum + it.price, 0);
+      const usedMonth = Object.values(PROMO_WEEKS).flatMap(w => w.items).reduce((sum, it) => sum + (promoDone[it.id] ? it.price : 0), 0);
+
+      document.getElementById('promo-week-total').textContent = `Terpakai ${weekKey}: ${formatRp(usedWeek)} / ${formatRp(planWeek)} · Bulan Ini: ${formatRp(usedMonth)}`;
+      document.getElementById('promo-week-list').innerHTML = data.items.map(it => {
+        const done = !!promoDone[it.id];
+        return `
+          <div class="py-2.5 flex items-center justify-between gap-2.5 ${done ? 'opacity-65' : ''}">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold ${done ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(it.day)} · <span class="${done ? 'text-slate-400' : 'text-amber-300'}">${escapeHtml(it.menu)}</span></p>
+              <p class="text-[11px] text-slate-400">${escapeHtml(it.note)}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-bold ${done ? 'text-emerald-400' : 'text-slate-200'}">${escapeHtml(formatRp(it.price))}</span>
+              <button onclick="togglePromoDone('${escapeHtml(it.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${done ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-[#0b0f17] text-slate-200 border-[#2a364f] hover:bg-[#1a2234]'}">
+                ${done ? 'Dipakai ✓' : 'Selesai'}
+              </button>
+            </div>
           </div>
-          <span class="text-xs font-bold text-emerald-300 shrink-0">${escapeHtml(it.price)}</span>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderPromos(promoList) {
@@ -739,7 +759,7 @@
           statusEl.textContent = `Status: Live Sync aktif (${count} indikator ditarik dari STARK CORE).`;
         }
       } catch (err) {
-        badge.textContent = 'v6 · Preview';
+        badge.textContent = 'v8 · Preview';
         statusEl.textContent = 'Status: Preview sandbox (berjalan live penuh saat dibuka di GitHub Pages).';
       }
     }
