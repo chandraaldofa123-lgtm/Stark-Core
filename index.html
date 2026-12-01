@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STARK HUB v5 (Full Live Sync) — JARVIS · FRIDAY · VERONICA · EDITH</title>
+  <title>STARK HUB v6 — JARVIS · FRIDAY · VERONICA · EDITH</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -43,7 +43,7 @@
         <div class="flex items-center gap-2 flex-wrap">
           <span id="sync-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400"></span>
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">STARK HUB</h1>
-          <span id="sync-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-medium">v5 · Live Sync</span>
+          <span id="sync-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-medium">v6 · Live Sync</span>
         </div>
         <p class="text-xs text-slate-400 mt-0.5">Chandra Aldofa (1023809 · MADSAP) — Bridge STARK CORE</p>
       </div>
@@ -65,7 +65,7 @@
         2. Log FRIDAY &amp; VERONICA
       </button>
       <button data-tab="jadwal" onclick="switchTab('jadwal')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#121826] text-slate-300 border border-[#1f293d]">
-        3. Jadwal &amp; Tautan
+        3. Jadwal &amp; Promo
       </button>
       <button data-tab="sync" onclick="switchTab('sync')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#121826] text-slate-300 border border-[#1f293d]">
         4. Sync CSV
@@ -76,7 +76,6 @@
   <main class="max-w-4xl mx-auto px-4 pt-4 space-y-4">
     <!-- TAB 1: RINGKAS, CUACA RUTE & SALIN AI -->
     <section id="tab-ringkas" class="tab-panel space-y-4">
-      <!-- Status Hari Ini (Live-synced from STARK CORE 01_DASHBOARD) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div class="p-3 rounded-xl bg-[#121826] border border-[#1f293d]">
           <p id="card-today-label" class="text-[11px] text-slate-400">Hari Ini (Sel, 1 Des)</p>
@@ -123,7 +122,7 @@
         <p id="weather-updated" class="text-[11px] text-slate-400">Sumber: Open-Meteo (real-time tanpa API key) — klik Sync di atas untuk perbarui.</p>
       </div>
 
-      <!-- E.D.I.T.H. Keuangan & Promo Aktif (DYNAMIC FROM STARK CORE CSV!) -->
+      <!-- E.D.I.T.H. Keuangan & Promo Aktif -->
       <div class="p-4 rounded-2xl bg-[#121826] border border-amber-500/25 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -135,12 +134,17 @@
 
         <div id="promo-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
 
-        <p class="text-[11px] text-slate-400">
-          Dana Darurat: <span class="text-slate-200">0 / 500.000</span> · Servis Vario: <span class="text-slate-200">Baru ganti 1 Des, oli berikutnya 13 Jan 2027</span>
-        </p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <p class="text-[11px] text-slate-400">
+            Dana Darurat: <span class="text-slate-200">0 / 500.000</span> · Servis Vario: <span class="text-slate-200">Baru ganti 1 Des, oli berikutnya 13 Jan 2027</span>
+          </p>
+          <button onclick="switchTab('jadwal')" class="text-[11px] font-semibold text-amber-300 hover:text-amber-200">
+            Lihat Jadwal Jajan Week 1–4 &rarr;
+          </button>
+        </div>
       </div>
 
-      <!-- Masalah Aktif (Live from STARK CORE 01_DASHBOARD) -->
+      <!-- Masalah Aktif -->
       <div id="issue-box" class="p-4 rounded-2xl bg-[#121826] border border-violet-500/25 space-y-1.5">
         <div class="flex items-center justify-between">
           <span id="issue-label" class="text-xs font-bold text-violet-300">Masalah Aktif (VERONICA)</span>
@@ -256,16 +260,38 @@
       <div id="task-list" class="space-y-2.5"></div>
     </section>
 
-    <!-- TAB 3: JADWAL & TAUTAN RESMI -->
+    <!-- TAB 3: JADWAL KERJA, JADWAL PROMO MINGGUAN & TAUTAN -->
     <section id="tab-jadwal" class="tab-panel hidden space-y-4">
+      <!-- Jadwal Kerja -->
       <div class="p-4 rounded-2xl bg-[#121826] border border-[#1f293d] space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white">Jadwal Chandra (29 Nov – 5 Des 2026)</h2>
+          <h2 class="text-sm font-bold text-white">Jadwal Kerja Chandra (29 Nov – 5 Des 2026)</h2>
           <span class="text-[11px] text-slate-400">MADSAP · CREW</span>
         </div>
         <div id="schedule-list" class="divide-y divide-[#1f293d]"></div>
       </div>
 
+      <!-- Jadwal Jajan & Promo Per Minggu (E.D.I.T.H. + Harga Terintegrasi) -->
+      <div class="p-4 rounded-2xl bg-[#121826] border border-amber-500/25 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-amber-300">Jadwal Jajan &amp; Promo Des 2026</h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">2 akun (HP utama + Tab) ganti limit 1x/minggu · Rata-rata ~Rp 9.936/hr</p>
+          </div>
+          <span id="promo-week-total" class="text-xs font-bold text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/25"></span>
+        </div>
+
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="selectPromoWeek('W1')" class="promo-week-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-400 text-slate-950" data-week="W1">Week 1</button>
+          <button onclick="selectPromoWeek('W2')" class="promo-week-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#0b0f17] text-slate-300 border border-[#1f293d]" data-week="W2">Week 2</button>
+          <button onclick="selectPromoWeek('W3')" class="promo-week-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#0b0f17] text-slate-300 border border-[#1f293d]" data-week="W3">Week 3</button>
+          <button onclick="selectPromoWeek('W4')" class="promo-week-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#0b0f17] text-slate-300 border border-[#1f293d]" data-week="W4">Week 4</button>
+        </div>
+
+        <div id="promo-week-list" class="divide-y divide-[#1f293d]"></div>
+      </div>
+
+      <!-- Tautan Patokan Resmi -->
       <div class="p-4 rounded-2xl bg-[#121826] border border-[#1f293d] space-y-3">
         <h2 class="text-sm font-bold text-white">Tautan Patokan Resmi</h2>
         <div id="links-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
@@ -298,6 +324,57 @@
       { id: 'maospati', name: 'Maospati', lat: -7.5931, lon: 111.4394 },
       { id: 'madiun', name: 'Kota Madiun', lat: -7.6298, lon: 111.5239 }
     ];
+
+    const PROMO_WEEKS = {
+      W1: {
+        total: 'Rp 69.251',
+        items: [
+          { day: 'Senin', menu: 'KFC (Indodana)', price: 'Rp 15.000', note: 'HP utama · Reset Senin' },
+          { day: 'Selasa', menu: 'Gacoan 8k', price: 'Rp 8.000', note: 'HP utama' },
+          { day: 'Rabu', menu: 'Indomie + Point (Rp1)', price: 'Rp 3.001', note: 'HP utama · Cek Rp1 (fallback 50% = Rp15.500)' },
+          { day: 'Kamis', menu: 'HokBen (Yup)', price: 'Rp 10.500', note: 'HP utama · Hoka 1' },
+          { day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 'Rp 10.000', note: 'HP utama · GoPay NEXT Free Friday' },
+          { day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 'Rp 8.000', note: 'Tab' },
+          { day: 'Minggu', menu: 'HokBen (ShopeeVIP)', price: 'Rp 14.750', note: 'HP utama · 50%' }
+        ]
+      },
+      W2: {
+        total: 'Rp 79.600',
+        items: [
+          { day: 'Senin', menu: 'KFC (Yup)', price: 'Rp 14.850', note: 'HP utama · Voucher 15k + 1% cb' },
+          { day: 'Selasa', menu: 'Gacoan 8k', price: 'Rp 8.000', note: 'HP utama' },
+          { day: 'Rabu', menu: 'Indomie + Point (50%)', price: 'Rp 15.500', note: 'HP utama · Fallback Rp1' },
+          { day: 'Kamis', menu: 'HokBen (ShopeeVIP Tab)', price: 'Rp 14.750', note: 'Tab · 50%' },
+          { day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 'Rp 10.000', note: 'HP utama · GoPay NEXT' },
+          { day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 'Rp 8.000', note: 'Tab' },
+          { day: 'Minggu', menu: 'HokBen (Yup Tab)', price: 'Rp 10.500', note: 'Tab · Yup Tab' }
+        ]
+      },
+      W3: {
+        total: 'Rp 55.851',
+        items: [
+          { day: 'Senin', menu: 'KFC (Yup Tab)', price: 'Rp 14.850', note: 'Tab' },
+          { day: 'Selasa', menu: 'Gacoan 8k', price: 'Rp 8.000', note: 'HP utama' },
+          { day: 'Rabu', menu: 'Indomie + Point (Rp1 Tab)', price: 'Rp 3.001', note: 'Tab · Rp1 Tab' },
+          { day: 'Kamis', menu: 'Freeday', price: 'Rp 0', note: 'Istirahat limit' },
+          { day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 'Rp 10.000', note: 'HP utama' },
+          { day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 'Rp 8.000', note: 'Tab' },
+          { day: 'Minggu', menu: 'Nasgor', price: 'Rp 12.000', note: 'HP utama' }
+        ]
+      },
+      W4: {
+        total: 'Rp 53.502',
+        items: [
+          { day: 'Senin', menu: 'Freeday', price: 'Rp 0', note: 'Istirahat limit' },
+          { day: 'Selasa', menu: 'Gacoan 8k', price: 'Rp 8.000', note: 'HP utama' },
+          { day: 'Rabu', menu: 'Indomie + Point (50% Tab)', price: 'Rp 15.500', note: 'Tab · 50% Tab' },
+          { day: 'Kamis', menu: "2x Roti'O (HP + Tab)", price: 'Rp 2', note: 'HP + Tab · Rp1 / SeaBank 0 (1–12 Des)' },
+          { day: 'Jumat', menu: 'Seblak + Point (GoPay)', price: 'Rp 10.000', note: 'HP utama' },
+          { day: 'Sabtu', menu: 'Gacoan (8k Tab)', price: 'Rp 8.000', note: 'Tab' },
+          { day: 'Minggu', menu: 'Nasgor', price: 'Rp 12.000', note: 'HP utama' }
+        ]
+      }
+    };
 
     const DEFAULT_DATA = {
       profile: {
@@ -347,7 +424,7 @@
           id: 'STK-2026-0002',
           ai: 'E.D.I.T.H.',
           title: 'Rekap Saldo Bersih Des & Promo Aktif',
-          note: 'Saldo bersih Rp 925.336 (AMAN), jatah Rp 29.849/hari. Pantau KFC Rp12 (2 Des 12-18 WIB), Point Coffee 50% jalan.',
+          note: 'Saldo bersih Rp 925.336 (AMAN), jatah Rp 29.849/hari. Jadwal jajan Week 1–4 rata-rata ~Rp 9.936/hari.',
           status: 'Aktif'
         },
         {
@@ -360,10 +437,11 @@
       ]
     };
 
-    const STORAGE_KEY_TASKS = 'stark_hub_tasks_v5';
+    const STORAGE_KEY_TASKS = 'stark_hub_tasks_v6';
     const STORAGE_KEY_CSV = 'stark_hub_csv_url_v2';
     let currentFilter = 'ALL';
     let currentPreviewAi = 'FRIDAY';
+    let currentPromoWeek = 'W1';
     let isSimulatingRain = false;
 
     function safeGetStorage(key, fallback) {
@@ -422,6 +500,27 @@
         showToast('Gagal menyalin otomatis.');
       }
       document.body.removeChild(ta);
+    }
+
+    function selectPromoWeek(weekKey) {
+      currentPromoWeek = weekKey;
+      document.querySelectorAll('.promo-week-btn').forEach(btn => {
+        const active = btn.getAttribute('data-week') === weekKey;
+        btn.className = active
+          ? 'promo-week-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-400 text-slate-950'
+          : 'promo-week-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#0b0f17] text-slate-300 border border-[#1f293d]';
+      });
+      const data = PROMO_WEEKS[weekKey];
+      document.getElementById('promo-week-total').textContent = `Total ${weekKey}: ${data.total}`;
+      document.getElementById('promo-week-list').innerHTML = data.items.map(it => `
+        <div class="py-2.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold text-white">${escapeHtml(it.day)} · <span class="text-amber-300">${escapeHtml(it.menu)}</span></p>
+            <p class="text-[11px] text-slate-400">${escapeHtml(it.note)}</p>
+          </div>
+          <span class="text-xs font-bold text-emerald-300 shrink-0">${escapeHtml(it.price)}</span>
+        </div>
+      `).join('');
     }
 
     function renderPromos(promoList) {
@@ -607,8 +706,7 @@
         } else if (key.startsWith('Saldo Bersih')) {
           document.getElementById('card-net-label').textContent = key;
           document.getElementById('card-net-val').textContent = val;
-          const shortNote = note.split('|')[0].trim();
-          document.getElementById('card-net-note').textContent = shortNote;
+          document.getElementById('card-net-note').textContent = note.split('|')[0].trim();
           DEFAULT_DATA.summary.netBalance = `${val} — ${note}`;
           const parsedPromos = parsePromosFromNote(note);
           if (parsedPromos) renderPromos(parsedPromos);
@@ -641,7 +739,7 @@
           statusEl.textContent = `Status: Live Sync aktif (${count} indikator ditarik dari STARK CORE).`;
         }
       } catch (err) {
-        badge.textContent = 'v5 · Preview';
+        badge.textContent = 'v6 · Preview';
         statusEl.textContent = 'Status: Preview sandbox (berjalan live penuh saat dibuka di GitHub Pages).';
       }
     }
@@ -823,6 +921,7 @@
 
     (function init() {
       renderPromos(DEFAULT_DATA.summary.promos);
+      selectPromoWeek('W1');
       document.getElementById('briefing-preview').value = buildBriefing('FRIDAY');
       renderTasks();
       renderScheduleAndLinks();
