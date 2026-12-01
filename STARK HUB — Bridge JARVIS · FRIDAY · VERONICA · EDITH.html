@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STARK HUB — Bridge JARVIS · FRIDAY · VERONICA · EDITH</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            stark: {
+              bg: '#0b0f17',
+              card: '#121826',
+              border: '#1f293d',
+              accent: '#38bdf8',
+              friday: '#10b981',
+              veronica: '#a78bfa',
+              edith: '#f59e0b',
+              jarvis: '#38bdf8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0f17;
+      color: #e2e8f0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-semibold text-sm shadow-lg transition-opacity duration-200"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0b0f17]/95 backdrop-blur border-b border-[#1f293d]">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">STARK HUB</h1>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-medium">Gratis · Offline-Ready</span>
+        </div>
+        <p class="text-xs text-slate-400 mt-0.5">Chandra Aldofa (1023809 · MADSAP) — Bridge untuk FRIDAY &amp; VERONICA</p>
+      </div>
+      <button onclick="downloadHtmlFile()" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#121826] hover:bg-[#1a2234] border border-[#2a364f] text-xs font-medium text-slate-200 transition">
+        Download HTML
+      </button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-4xl mx-auto px-4 flex gap-2 overflow-x-auto no-scrollbar pb-2.5">
+      <button data-tab="ringkas" onclick="switchTab('ringkas')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-sky-500 text-slate-950">
+        1. Ringkas &amp; Salin AI
+      </button>
+      <button data-tab="workspace" onclick="switchTab('workspace')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#121826] text-slate-300 border border-[#1f293d]">
+        2. Log FRIDAY &amp; VERONICA
+      </button>
+      <button data-tab="jadwal" onclick="switchTab('jadwal')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#121826] text-slate-300 border border-[#1f293d]">
+        3. Jadwal &amp; Tautan
+      </button>
+      <button data-tab="sync" onclick="switchTab('sync')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#121826] text-slate-300 border border-[#1f293d]">
+        4. Sync CSV &amp; Hosting
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-4 space-y-4">
+    <!-- TAB 1: RINGKAS & SALIN AI -->
+    <section id="tab-ringkas" class="tab-panel space-y-4">
+      <!-- Status Hari Ini -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="p-3 rounded-xl bg-[#121826] border border-[#1f293d]">
+          <p class="text-[11px] text-slate-400">Hari Ini (Sel, 1 Des)</p>
+          <p class="text-sm font-bold text-white mt-0.5">Service (16:00)</p>
+          <p class="text-[11px] text-sky-400 mt-0.5">Istirahat 17:00 WIB</p>
+        </div>
+        <div class="p-3 rounded-xl bg-[#121826] border border-[#1f293d]">
+          <p class="text-[11px] text-slate-400">Besok (Rab, 2 Des)</p>
+          <p class="text-sm font-bold text-emerald-400 mt-0.5">Libur</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Kam: Service 09:00</p>
+        </div>
+        <div class="p-3 rounded-xl bg-[#121826] border border-[#1f293d]">
+          <p class="text-[11px] text-slate-400">Saldo Cuti</p>
+          <p class="text-sm font-bold text-white mt-0.5">3 Hari</p>
+          <p class="text-[11px] text-amber-400 mt-0.5">Rencana: 16 Des (MCU)</p>
+        </div>
+        <div class="p-3 rounded-xl bg-[#121826] border border-[#1f293d]">
+          <p class="text-[11px] text-slate-400">THP Terakhir (Nov)</p>
+          <p class="text-sm font-bold text-white mt-0.5">Rp 2.072.336</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Update slip tgl 23</p>
+        </div>
+      </div>
+
+      <!-- 1-Tap Copy Briefing -->
+      <div class="p-4 rounded-2xl bg-[#121826] border border-[#1f293d] space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">1-Tap Salin Briefing STARK CORE</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Karena FRIDAY &amp; VERONICA tidak bisa buka Google Sheet langsung, pilih AI tujuan lalu tempel di chat mereka.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button onclick="copyBriefing('FRIDAY')" class="p-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-300">FRIDAY (ChatGPT)</span>
+              <span class="text-[11px] text-emerald-400">Salin &rarr;</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1">Problem solving, opsi, risiko &amp; keputusan.</p>
+          </button>
+
+          <button onclick="copyBriefing('VERONICA')" class="p-3 rounded-xl bg-violet-500/10 hover:bg-violet-500/20 border border-violet-500/30 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-violet-300">VERONICA (Claude)</span>
+              <span class="text-[11px] text-violet-400">Salin &rarr;</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1">SOP, template, struktur &amp; arsitektur sistem.</p>
+          </button>
+
+          <button onclick="copyBriefing('EDITH')" class="p-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-300">E.D.I.T.H. (Meta AI)</span>
+              <span class="text-[11px] text-amber-400">Salin &rarr;</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1">Keuangan pribadi, THP &amp; monitoring promo.</p>
+          </button>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span id="preview-label" class="text-[11px] font-medium text-slate-400">Pratinjau teks briefing (FRIDAY):</span>
+            <button onclick="copyCurrentPreview()" class="text-[11px] font-semibold text-sky-400 hover:text-sky-300">Salin Pratinjau</button>
+          </div>
+          <textarea id="briefing-preview" rows="7" readonly class="w-full rounded-xl bg-[#0b0f17] border border-[#1f293d] p-3 text-xs text-slate-300 font-mono focus:outline-none"></textarea>
+        </div>
+      </div>
+
+      <!-- Quick Sync to JARVIS -->
+      <div class="p-4 rounded-2xl bg-[#121826] border border-[#1f293d] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-bold text-white">Sudah dapat solusi dari FRIDAY atau VERONICA?</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Catat hasilnya di tab Log, lalu salin ringkasan ini ke chat JARVIS agar masuk ke Google Sheet <span class="text-slate-200 font-medium">STARK CORE</span>.</p>
+        </div>
+        <button onclick="copySyncToJarvis()" class="shrink-0 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition">
+          Salin Update ke JARVIS
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: WORKSPACE LOG FRIDAY & VERONICA -->
+    <section id="tab-workspace" class="tab-panel hidden space-y-4">
+      <!-- Form Tambah Catatan -->
+      <form id="task-form" onsubmit="addTask(event)" class="p-4 rounded-2xl bg-[#121826] border border-[#1f293d] space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Tambah Catatan / Keputusan Baru</h2>
+          <span class="text-[11px] text-slate-400">Tersimpan otomatis di browser</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">AI Penanggung Jawab</label>
+            <select id="task-ai" class="w-full rounded-xl bg-[#0b0f17] border border-[#1f293d] px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+              <option value="FRIDAY">FRIDAY (Problem Solving)</option>
+              <option value="VERONICA">VERONICA (SOP / Sistem)</option>
+              <option value="JARVIS">JARVIS (Operasional)</option>
+              <option value="E.D.I.T.H.">E.D.I.T.H. (Keuangan / Promo)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] text-slate-400 mb-1">Judul Masalah / Tugas</label>
+            <input id="task-title" type="text" required placeholder="Contoh: Opsi ganti ban Vario atau SOP cek stok" class="w-full rounded-xl bg-[#0b0f17] border border-[#1f293d] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Hasil Analisa / Keputusan / Langkah Berikutnya</label>
+          <textarea id="task-note" rows="2" required placeholder="Tulis ringkasan solusi atau keputusan dari FRIDAY / VERONICA..." class="w-full rounded-xl bg-[#0b0f17] border border-[#1f293d] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition">
+            + Simpan ke Log
+          </button>
+          <button type="button" onclick="copySyncToJarvis()" class="px-3.5 py-2 rounded-xl bg-[#0b0f17] hover:bg-[#1a2234] border border-[#2a364f] text-xs font-semibold text-sky-300 transition">
+            Salin Semua ke JARVIS
+          </button>
+        </div>
+      </form>
+
+      <!-- Filter -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setFilter('ALL')" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950" data-filter="ALL">Semua</button>
+          <button onclick="setFilter('FRIDAY')" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#121826] text-slate-300 border border-[#1f293d]" data-filter="FRIDAY">FRIDAY</button>
+          <button onclick="setFilter('VERONICA')" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#121826] text-slate-300 border border-[#1f293d]" data-filter="VERONICA">VERONICA</button>
+          <button onclick="setFilter('JARVIS')" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#121826] text-slate-300 border border-[#1f293d]" data-filter="JARVIS">JARVIS</button>
+          <button onclick="setFilter('E.D.I.T.H.')" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#121826] text-slate-300 border border-[#1f293d]" data-filter="E.D.I.T.H.">E.D.I.T.H.</button>
+        </div>
+        <span id="task-count" class="text-xs text-slate-400"></span>
+      </div>
+
+      <!-- Task List -->
+      <div id="task-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 3: JADWAL & TAUTAN RESMI -->
+    <section id="tab-jadwal" class="tab-panel hidden space-y-4">
+      <div class="p-4 rounded-2xl bg-[#121826] border border-[#1f293d] space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Jadwal Chandra (29 Nov – 5 Des 2026)</h2>
+          <span class="text-[11px] text-slate-400">MADSAP · CREW</span>
+        </div>
+        <div id="schedule-list" class="divide-y divide-[#1f293d]"></div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#121826] border border-[#1f293d] space-y-3">
+        <h2 class="text-sm font-bold text-white">Tautan Patokan Resmi</h2>
+        <div id="links-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SYNC CSV & HOSTING GRATIS -->
+    <section id="tab-sync" class="tab-panel hidden space-y-4">
+      <div class="p-4 rounded-2xl bg-[#121826] border border-[#1f293d] space-y-3">
+        <h2 class="text-sm font-bold text-white">Opsi Sync Otomatis dari STARK CORE (Opsional)</h2>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Secara default halaman ini sudah berisi data terbaru dan bekerja 100% tanpa perlu login. Jika ingin angka di tab Ringkas ikut terupdate otomatis dari Google Sheet <span class="text-slate-200 font-medium">STARK CORE</span>, aktifkan <em>File &rarr; Share &rarr; Publish to web &rarr; CSV</em> pada tab <code class="text-sky-300">01_DASHBOARD</code> lalu tempel tautannya di bawah.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="csv-url-input" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv" class="flex-1 rounded-xl bg-[#0b0f17] border border-[#1f293d] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          <button onclick="saveAndFetchCsv()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition">
+            Simpan &amp; Tarik CSV
+          </button>
+        </div>
+        <p id="csv-status" class="text-[11px] text-slate-400">Status: Menggunakan snapshot bawaan (1 Des 2026).</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#121826] border border-[#1f293d] space-y-2.5">
+        <h2 class="text-sm font-bold text-white">Cara Online-kan Gratis Permanen (Tanpa Coding)</h2>
+        <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+          <li>Klik tombol <span class="font-semibold text-white">Download HTML</span> di pojok kanan atas (simpan sebagai <code class="text-sky-300">index.html</code>).</li>
+          <li>Buka <span class="font-semibold text-white">Cloudflare Pages</span> (Workers &amp; Pages &rarr; Create &rarr; Pages &rarr; <em>Direct Upload</em>) atau <span class="font-semibold text-white">GitHub Pages</span>.</li>
+          <li>Upload file <code class="text-sky-300">index.html</code> tersebut &mdash; langsung jadi link <code class="text-emerald-300">.pages.dev</code> atau <code class="text-emerald-300">.github.io</code> gratis selamanya, tanpa biaya seperti Lovable dan tanpa skrip Worker yang rumit.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DEFAULT_DATA = {
+      profile: {
+        name: 'Chandra Aldofa Fiztya Belano',
+        nik: '1023809',
+        store: 'MADSAP (Mie Gacoan Madiun)',
+        role: 'CREW (Pillar)'
+      },
+      summary: {
+        today: 'Selasa, 1 Des 2026: Service (16:00), Istirahat 17:00 WIB',
+        tomorrow: 'Rabu, 2 Des 2026: Libur (Kamis 3 Des: Service 09:00, Istirahat 13:00)',
+        leaveBalance: '3 hari (dari FORM CUTI OKT-NOV)',
+        plannedLeave: 'Rabu, 16 Des 2026 — CUTI (jadwal mcu dengan dokter) [dipantau otomatis]',
+        thp: 'Rp 2.072.336 (Periode 21 Okt – 20 Nov 2026 | Slip tgl 23)'
+      },
+      schedule: [
+        { day: 'Minggu, 29 Nov', shift: 'Presenter (11:00)', rest: '16:00 WIB', note: '' },
+        { day: 'Senin, 30 Nov', shift: 'Service (14:00)', rest: '16:00 WIB', note: 'Tukar dengan Aisyah' },
+        { day: 'Selasa, 1 Des (Hari Ini)', shift: 'Service (16:00)', rest: '17:00 WIB', note: 'Auto SmartBreak 17:00', highlight: true },
+        { day: 'Rabu, 2 Des (Besok)', shift: 'Libur', rest: '-', note: '' },
+        { day: 'Kamis, 3 Des', shift: 'Service (09:00)', rest: '13:00 WIB', note: '' },
+        { day: 'Jumat, 4 Des', shift: 'Presenter (16:00)', rest: '17:00 WIB', note: '' },
+        { day: 'Sabtu, 5 Des', shift: 'Presenter (11:00)', rest: '16:00 WIB', note: '' }
+      ],
+      links: [
+        { name: 'STARK CORE (Hub Utama)', url: 'https://docs.google.com/spreadsheets/d/1-9H5FMpbqsbBh9wUEApaafMPqfmwcmNuC7huOTjPgpk/edit?usp=drivesdk' },
+        { name: 'Database Jadwal MADSAP', url: 'https://docs.google.com/spreadsheets/d/1Ci0k1k7AjpyT5pZX-fa6xAF84geH0vAGuVidSeqjoWE/edit?usp=drivesdk' },
+        { name: 'Sheet REQ (Pengajuan Off/Cuti)', url: 'https://docs.google.com/spreadsheets/d/1tMQSmPK3SDQ4HK9ujjzxetQoaFl6GcTvhH4aLTcW-Kc/edit?usp=drivesdk' },
+        { name: 'FORM CUTI CREW MADIUN', url: 'https://docs.google.com/spreadsheets/d/1qvVkjs7Xzwq581sGL4gH_dLBib70jWl_2Mp4LcxtVRM/edit?usp=drivesdk' },
+        { name: 'SmartBreak (Jam Istirahat)', url: 'https://rokhim227.github.io/smartbreak/' },
+        { name: 'HC4YOU Payroll (Slip Gaji)', url: 'https://hc4you.miegacoan.id/payroll/blasts?start_tahun=2026&start_bulan=11&end_tahun=2026&end_bulan=11' }
+      ],
+      tasks: [
+        {
+          id: 'STK-2026-0001',
+          ai: 'JARVIS',
+          title: 'Pantau & isi cuti 16 Desember (MCU dokter)',
+          note: 'Otomatis cek REQ & FORM CUTI NOV-DES setiap jam 09:00 & 21:00 WIB sampai 16 Des.',
+          status: 'Aktif',
+          updated: '1 Des 2026'
+        },
+        {
+          id: 'STK-2026-0002',
+          ai: 'FRIDAY',
+          title: 'Slot Problem Solving FRIDAY',
+          note: 'Siap diisi analisa opsi, risiko, dan keputusan (tempel briefing STARK CORE di chat ChatGPT).',
+          status: 'Aktif',
+          updated: '1 Des 2026'
+        },
+        {
+          id: 'STK-2026-0003',
+          ai: 'VERONICA',
+          title: 'Slot Sistem & SOP VERONICA',
+          note: 'Siap diisi desain SOP, template, atau struktur kerja tanpa perlu akses Cloudflare Worker.',
+          status: 'Aktif',
+          updated: '1 Des 2026'
+        }
+      ]
+    };
+
+    const STORAGE_KEY_TASKS = 'stark_hub_tasks_v1';
+    const STORAGE_KEY_CSV = 'stark_hub_csv_url_v1';
+    let currentFilter = 'ALL';
+    let currentPreviewAi = 'FRIDAY';
+
+    function safeGetStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage quota or sandbox restriction
+      }
+    }
+
+    let tasks = safeGetStorage(STORAGE_KEY_TASKS, DEFAULT_DATA.tasks);
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Gagal menyalin otomatis, salin manual dari kotak teks.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function buildBriefing(targetAi) {
+      const rolePrompt = {
+        FRIDAY: 'Peran kamu: FRIDAY (Problem Solving). Bantu analisa opsi, risiko, dan rekomendasi keputusan paling praktis untuk kondisi di bawah.',
+        VERONICA: 'Peran kamu: VERONICA (Systems & SOP). Bantu susun SOP, template, atau struktur kerja yang rapi dan ringkas untuk kondisi di bawah.',
+        EDITH: 'Peran kamu: E.D.I.T.H. (Keuangan & Promo). Bantu kelola anggaran dari THP di bawah serta pantau promo relevan (Shopee/Point Coffee).'
+      }[targetAi] || '';
+
+      const activeTasks = tasks
+        .filter(t => t.status === 'Aktif')
+        .map(t => `- [${t.id} | ${t.ai}] ${t.title}: ${t.note}`)
+        .join('\n');
+
+      return [
+        `=== CONTEXT PROJECT STARK (STARK CORE) ===`,
+        `User: ${DEFAULT_DATA.profile.name} (NIK ${DEFAULT_DATA.profile.nik} | ${DEFAULT_DATA.profile.store} | ${DEFAULT_DATA.profile.role})`,
+        `Hari Ini: ${DEFAULT_DATA.summary.today}`,
+        `Besok: ${DEFAULT_DATA.summary.tomorrow}`,
+        `Saldo Cuti: ${DEFAULT_DATA.summary.leaveBalance}`,
+        `Rencana Cuti: ${DEFAULT_DATA.summary.plannedLeave}`,
+        `THP Terakhir: ${DEFAULT_DATA.summary.thp}`,
+        ``,
+        `Log Aktif:`,
+        activeTasks || '- Belum ada log aktif.',
+        ``,
+        rolePrompt,
+        `Gaya jawaban: simple, to the point, langsung aksi.`
+      ].join('\n');
+    }
+
+    function copyBriefing(ai) {
+      currentPreviewAi = ai;
+      const text = buildBriefing(ai);
+      document.getElementById('preview-label').textContent = `Pratinjau teks briefing (${ai}):`;
+      document.getElementById('briefing-preview').value = text;
+      copyText(text, `Briefing untuk ${ai} disalin!`);
+    }
+
+    function copyCurrentPreview() {
+      const text = document.getElementById('briefing-preview').value;
+      copyText(text, `Briefing ${currentPreviewAi} disalin!`);
+    }
+
+    function copySyncToJarvis() {
+      const lines = tasks.map(t => `- [${t.id}] (${t.ai} | ${t.status}) ${t.title} — ${t.note}`).join('\n');
+      const payload = `JARVIS, tolong sinkronkan update log Project STARK berikut ke tab 04_TASKS_DECISIONS di STARK CORE:\n\n${lines}`;
+      copyText(payload, 'Laporan log disalin! Tinggal tempel ke chat JARVIS.');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.className = active
+          ? 'tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-sky-500 text-slate-950'
+          : 'tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#121826] text-slate-300 border border-[#1f293d]';
+      });
+    }
+
+    function badgeClass(ai) {
+      if (ai === 'FRIDAY') return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      if (ai === 'VERONICA') return 'bg-violet-500/15 text-violet-300 border-violet-500/30';
+      if (ai === 'E.D.I.T.H.') return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('task-list');
+      const filtered = currentFilter === 'ALL' ? tasks : tasks.filter(t => t.ai === currentFilter);
+      document.getElementById('task-count').textContent = `${filtered.length} catatan`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="p-6 text-center rounded-2xl bg-[#121826] border border-[#1f293d] text-xs text-slate-400">Belum ada catatan untuk filter ini.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(t => {
+        const isDone = t.status === 'Selesai';
+        return `
+          <div class="p-3.5 rounded-2xl bg-[#121826] border border-[#1f293d] space-y-2 ${isDone ? 'opacity-65' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-mono text-slate-400">${escapeHtml(t.id)}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full border font-semibold ${badgeClass(t.ai)}">${escapeHtml(t.ai)}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full ${isDone ? 'bg-slate-700 text-slate-300' : 'bg-sky-500/10 text-sky-300'}">${escapeHtml(t.status)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="toggleTask('${escapeHtml(t.id)}')" class="px-2.5 py-1 rounded-lg bg-[#0b0f17] hover:bg-[#1a2234] border border-[#2a364f] text-[11px] text-slate-200">
+                  ${isDone ? 'Aktifkan' : 'Selesai'}
+                </button>
+                <button onclick="deleteTask('${escapeHtml(t.id)}')" class="px-2 py-1 rounded-lg bg-[#0b0f17] hover:bg-rose-500/20 border border-[#2a364f] text-[11px] text-rose-300">
+                  Hapus
+                </button>
+              </div>
+            </div>
+            <h3 class="text-sm font-bold text-white ${isDone ? 'line-through' : ''}">${escapeHtml(t.title)}</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(t.note)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setFilter(ai) {
+      currentFilter = ai;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === ai;
+        btn.className = active
+          ? 'filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950'
+          : 'filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#121826] text-slate-300 border border-[#1f293d]';
+      });
+      renderTasks();
+    }
+
+    function addTask(e) {
+      e.preventDefault();
+      const ai = document.getElementById('task-ai').value;
+      const title = document.getElementById('task-title').value.trim();
+      const note = document.getElementById('task-note').value.trim();
+      if (!title || !note) return;
+
+      const nextNum = tasks.length + 1;
+      const id = `STK-2026-${String(nextNum).padStart(4, '0')}`;
+      tasks.unshift({ id, ai, title, note, status: 'Aktif', updated: 'Baru saja' });
+      safeSetStorage(STORAGE_KEY_TASKS, tasks);
+      document.getElementById('task-form').reset();
+      renderTasks();
+      document.getElementById('briefing-preview').value = buildBriefing(currentPreviewAi);
+      showToast(`Catatan ${id} tersimpan!`);
+    }
+
+    function toggleTask(id) {
+      tasks = tasks.map(t => t.id === id ? { ...t, status: t.status === 'Aktif' ? 'Selesai' : 'Aktif' } : t);
+      safeSetStorage(STORAGE_KEY_TASKS, tasks);
+      renderTasks();
+      document.getElementById('briefing-preview').value = buildBriefing(currentPreviewAi);
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      safeSetStorage(STORAGE_KEY_TASKS, tasks);
+      renderTasks();
+      document.getElementById('briefing-preview').value = buildBriefing(currentPreviewAi);
+      showToast(`Catatan ${id} dihapus.`);
+    }
+
+    function renderScheduleAndLinks() {
+      const schEl = document.getElementById('schedule-list');
+      schEl.innerHTML = DEFAULT_DATA.schedule.map(item => `
+        <div class="py-2.5 flex items-center justify-between gap-3 ${item.highlight ? 'bg-sky-500/5 -mx-2 px-2 rounded-lg' : ''}">
+          <div>
+            <p class="text-xs font-semibold ${item.highlight ? 'text-sky-300' : 'text-white'}">${escapeHtml(item.day)}</p>
+            ${item.note ? `<p class="text-[11px] text-slate-400">${escapeHtml(item.note)}</p>` : ''}
+          </div>
+          <div class="text-right">
+            <p class="text-xs font-bold ${item.shift === 'Libur' ? 'text-emerald-400' : 'text-slate-200'}">${escapeHtml(item.shift)}</p>
+            <p class="text-[11px] text-slate-400">Istirahat: ${escapeHtml(item.rest)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const linkEl = document.getElementById('links-list');
+      linkEl.innerHTML = DEFAULT_DATA.links.map(l => `
+        <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[#0b0f17] hover:bg-[#1a2234] border border-[#1f293d] flex items-center justify-between gap-2 transition">
+          <span class="text-xs font-medium text-slate-200">${escapeHtml(l.name)}</span>
+          <span class="text-xs text-sky-400 shrink-0">Buka &nearr;</span>
+        </a>
+      `).join('');
+    }
+
+    async function saveAndFetchCsv() {
+      const url = document.getElementById('csv-url-input').value.trim();
+      const statusEl = document.getElementById('csv-status');
+      if (!url) {
+        safeSetStorage(STORAGE_KEY_CSV, '');
+        statusEl.textContent = 'Status: URL dikosongkan. Menggunakan snapshot bawaan.';
+        showToast('URL CSV dikosongkan.');
+        return;
+      }
+      safeSetStorage(STORAGE_KEY_CSV, url);
+      statusEl.textContent = 'Status: Mengambil data CSV dari STARK CORE...';
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        const rows = text.split(/\r?\n/).filter(Boolean).length;
+        statusEl.textContent = `Status: Terhubung (${rows} baris terbaca dari Google Sheet).`;
+        showToast('CSV STARK CORE berhasil ditarik!');
+      } catch (err) {
+        statusEl.textContent = 'Status: Gagal tarik CSV (pastikan sheet sudah Publish to web → CSV). Snapshot bawaan tetap aktif.';
+        showToast('Gagal tarik CSV, snapshot bawaan tetap aman.');
+      }
+    }
+
+    function downloadHtmlFile() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+      showToast('File index.html diunduh! Siap upload gratis ke Pages.');
+    }
+
+    // Init
+    (function init() {
+      document.getElementById('briefing-preview').value = buildBriefing('FRIDAY');
+      renderTasks();
+      renderScheduleAndLinks();
+      const savedCsv = safeGetStorage(STORAGE_KEY_CSV, '');
+      if (savedCsv) {
+        document.getElementById('csv-url-input').value = savedCsv;
+      }
+    })();
+  </script>
+</body>
+</html>
