@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUMAH LINK — Chandra Aldofa (Project STARK)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            stark: {
+              bg: '#0b0f17',
+              card: '#121826',
+              border: '#1f293d'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0f17;
+      color: #e2e8f0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-semibold text-sm shadow-lg"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0b0f17]/95 backdrop-blur border-b border-[#1f293d]">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">RUMAH LINK</h1>
+          <span id="total-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-medium"></span>
+        </div>
+        <p class="text-xs text-slate-400 mt-0.5">1 Pintu untuk semua tautan kerja, STARK, cuaca &amp; pribadi</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="toggleAddForm()" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">
+          + Link
+        </button>
+        <button onclick="downloadHtmlFile()" class="px-2.5 py-1.5 rounded-lg bg-[#121826] hover:bg-[#1a2234] border border-[#2a364f] text-xs font-medium text-slate-200 transition">
+          HTML
+        </button>
+      </div>
+    </div>
+
+    <!-- Search & Category Filter -->
+    <div class="max-w-3xl mx-auto px-4 pb-3 space-y-2">
+      <input id="search-input" type="search" oninput="renderLinks()" placeholder="Cari nama link atau catatan..." class="w-full rounded-xl bg-[#121826] border border-[#1f293d] px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="setCat('ALL')" class="cat-btn px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap bg-sky-500 text-slate-950" data-cat="ALL">Semua</button>
+        <button onclick="setCat('KERJA')" class="cat-btn px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#121826] text-slate-300 border border-[#1f293d]" data-cat="KERJA">Kerja MADSAP</button>
+        <button onclick="setCat('STARK')" class="cat-btn px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#121826] text-slate-300 border border-[#1f293d]" data-cat="STARK">Project STARK</button>
+        <button onclick="setCat('CUACA')" class="cat-btn px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#121826] text-slate-300 border border-[#1f293d]" data-cat="CUACA">Cuaca &amp; Rute</button>
+        <button onclick="setCat('PRIBADI')" class="cat-btn px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#121826] text-slate-300 border border-[#1f293d]" data-cat="PRIBADI">Pribadi / Lainnya</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+    <!-- Add Link Form (Hidden by default) -->
+    <form id="add-form" onsubmit="addLink(event)" class="hidden p-4 rounded-2xl bg-[#121826] border border-sky-500/35 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-white">Tambah Link Baru</h2>
+        <button type="button" onclick="toggleAddForm()" class="text-xs text-slate-400 hover:text-white">Tutup</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Kategori</label>
+          <select id="new-cat" class="w-full rounded-xl bg-[#0b0f17] border border-[#1f293d] px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+            <option value="KERJA">Kerja MADSAP</option>
+            <option value="STARK">Project STARK</option>
+            <option value="CUACA">Cuaca &amp; Rute</option>
+            <option value="PRIBADI">Pribadi / Lainnya</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] text-slate-400 mb-1">Nama Link</label>
+          <input id="new-title" type="text" required placeholder="Contoh: Portal BPJS atau Group WA" class="w-full rounded-xl bg-[#0b0f17] border border-[#1f293d] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">URL / Alamat Link</label>
+        <input id="new-url" type="url" required placeholder="https://..." class="w-full rounded-xl bg-[#0b0f17] border border-[#1f293d] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+      </div>
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">Catatan Singkat (Opsional)</label>
+        <input id="new-desc" type="text" placeholder="Keterangan singkat fungsi link..." class="w-full rounded-xl bg-[#0b0f17] border border-[#1f293d] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+      </div>
+      <button type="submit" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition">
+        Simpan ke Rumah Link
+      </button>
+    </form>
+
+    <!-- Link List -->
+    <div id="links-container" class="space-y-2"></div>
+
+    <!-- Backup / Restore -->
+    <div class="p-3.5 rounded-2xl bg-[#121826] border border-[#1f293d] flex flex-wrap items-center justify-between gap-2">
+      <p class="text-[11px] text-slate-400">Link tambahan tersimpan di browser HP/tablet ini.</p>
+      <div class="flex gap-2">
+        <button onclick="copyBackupJson()" class="px-2.5 py-1 rounded-lg bg-[#0b0f17] border border-[#2a364f] text-[11px] text-sky-300">Salin Backup</button>
+        <button onclick="resetDefaultLinks()" class="px-2.5 py-1 rounded-lg bg-[#0b0f17] border border-[#2a364f] text-[11px] text-slate-300">Reset Bawaan</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const DEFAULT_LINKS = [
+      // PROJECT STARK
+      { id: 'L1', cat: 'STARK', title: 'STARK HUB (Dashboard Web)', desc: 'Ringkasan harian, cuaca rute, ceklis promo & briefing AI', url: 'https://chandraaldofa123-lgtm.github.io/Stark-Core/' },
+      { id: 'L2', cat: 'STARK', title: 'STARK CORE (Google Sheet Utama)', desc: '4 Tab pusat data JARVIS, FRIDAY, E.D.I.T.H., VERONICA', url: 'https://docs.google.com/spreadsheets/d/1-9H5FMpbqsbBh9wUEApaafMPqfmwcmNuC7huOTjPgpk/edit?usp=drivesdk' },
+      { id: 'L3', cat: 'STARK', title: 'GitHub Repo Stark-Core', desc: 'Tempat upload update index.html / links.html', url: 'https://github.com/chandraaldofa123-lgtm/Stark-Core' },
+      { id: 'L4', cat: 'STARK', title: 'Poe Multi-Bot Chat', desc: 'Diskusi multi-AI (GPT, Claude, Gemini) dalam 1 room', url: 'https://poe.com/' },
+
+      // KERJA MADSAP
+      { id: 'L5', cat: 'KERJA', title: 'Database_Jadwal_MADSAP_FINAL', desc: 'Master jadwal 44 crew Madsap (Juni–November)', url: 'https://docs.google.com/spreadsheets/d/1Ci0k1k7AjpyT5pZX-fa6xAF84geH0vAGuVidSeqjoWE/edit?usp=drivesdk' },
+      { id: 'L6', cat: 'KERJA', title: 'SmartBreak (Absen Istirahat)', desc: 'Cek jam OUT/IN & keterlambatan istirahat (ID 1023809)', url: 'https://rokhim227.github.io/smartbreak/' },
+      { id: 'L7', cat: 'KERJA', title: 'REQ (Pengajuan Off / Cuti)', desc: 'Sheet pengajuan libur & cuti mingguan', url: 'https://docs.google.com/spreadsheets/d/1tMQSmPK3SDQ4HK9ujjzxetQoaFl6GcTvhH4aLTcW-Kc/edit?usp=drivesdk' },
+      { id: 'L8', cat: 'KERJA', title: 'FORM CUTI CREW MADIUN (Salinan GSheet)', desc: 'Salinan Google Sheet untuk isi pengajuan cuti tahunan', url: 'https://docs.google.com/spreadsheets/d/1qvVkjs7Xzwq581sGL4gH_dLBib70jWl_2Mp4LcxtVRM/edit?usp=drivesdk' },
+      { id: 'L9', cat: 'KERJA', title: 'FORM CUTI CREW MADIUN.xlsx (Asli Manajer)', desc: 'File Excel asli manajer untuk cek rilis tab NOV-DES', url: 'https://drive.google.com/file/d/1AtNeTRFRvTeMRXJKudLAoo5Sfkt1AqqL/view?usp=drivesdk' },
+      { id: 'L10', cat: 'KERJA', title: 'BALANCING SCHEDULE MADIUN.xlsx', desc: 'File penyesuaian & perubahan schedule manajer', url: 'https://drive.google.com/file/d/1TtQP4uka_M010mj2HdjGjwgyz8zP7mJU/view?usp=drivesdk' },
+      { id: 'L11', cat: 'KERJA', title: 'Folder SCA (Schedule PDF Harian)', desc: 'Folder utama Google Drive arsip schedule harian', url: 'https://drive.google.com/drive/folders/1LvTvwH1sQbAZRpE2Wyj3fhGxLTxGzZRn' },
+      { id: 'L12', cat: 'KERJA', title: 'SCA — Subfolder DESEMBER', desc: 'Arsip PDF jadwal harian bulan Desember 2026', url: 'https://drive.google.com/drive/folders/1jy9vHhAzprtM-FQ0-aCrbCntHdm5_zZr' },
+      { id: 'L13', cat: 'KERJA', title: 'SCA — Subfolder NOVEMBER', desc: 'Arsip PDF jadwal harian bulan November 2026', url: 'https://drive.google.com/drive/folders/1pgrldqZS8EmjzB4TENKEtkJhcv_DA1kq' },
+      { id: 'L14', cat: 'KERJA', title: 'HC4YOU Payroll (Slip Gaji)', desc: 'Cek slip gaji bulanan (update tiap tanggal 23)', url: 'https://hc4you.miegacoan.id/payroll/blasts?start_tahun=2026&start_bulan=11&end_tahun=2026&end_bulan=11' },
+
+      // CUACA & RUTE
+      { id: 'L15', cat: 'CUACA', title: 'Radar Cuaca BMKG Juanda (Jatim)', desc: 'Peta gerak awan hujan live area Jawa Timur', url: 'https://stamet-juanda.bmkg.go.id/radar/' },
+      { id: 'L16', cat: 'CUACA', title: 'Radar Cuaca Nasional BMKG', desc: 'Peta radar hujan seluruh Indonesia', url: 'https://www.bmkg.go.id/cuaca/radar' },
+      { id: 'L17', cat: 'CUACA', title: 'BMKG Prakiraan Kab. Ngawi', desc: 'Prakiraan cuaca kecamatan di Ngawi (titik berangkat)', url: 'https://www.bmkg.go.id/cuaca/prakiraan-cuaca/35.21' },
+      { id: 'L18', cat: 'CUACA', title: 'BMKG Prakiraan Kota Madiun', desc: 'Prakiraan cuaca kecamatan di Kota Madiun (MADSAP)', url: 'https://www.bmkg.go.id/cuaca/prakiraan-cuaca/35.77' },
+
+      // PRIBADI / REFERENSI
+      { id: 'L19', cat: 'PRIBADI', title: 'Permenaker No. 6 Tahun 2016 (PDF)', desc: 'Aturan resmi THR keagamaan & ketentuan resign 30 hari', url: 'https://jdih.kemnaker.go.id/asset/data_puu/permenaker_6_2016.pdf' },
+      { id: 'L20', cat: 'PRIBADI', title: 'Open-Meteo Weather API', desc: 'Sumber data cuaca gratis tanpa API key di STARK HUB', url: 'https://open-meteo.com/' }
+    ];
+
+    const STORAGE_KEY = 'stark_rumah_link_v1';
+    let currentCat = 'ALL';
+
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    let links = safeGet(STORAGE_KEY, DEFAULT_LINKS);
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function copyUrl(url, title) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast(`Link "${title}" disalin!`));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`Link "${title}" disalin!`);
+      }
+    }
+
+    function catBadge(cat) {
+      if (cat === 'KERJA') return { label: 'Kerja', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' };
+      if (cat === 'STARK') return { label: 'STARK', cls: 'bg-sky-500/15 text-sky-300 border-sky-500/30' };
+      if (cat === 'CUACA') return { label: 'Cuaca', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30' };
+      return { label: 'Pribadi', cls: 'bg-violet-500/15 text-violet-300 border-violet-500/30' };
+    }
+
+    function setCat(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.getAttribute('data-cat') === cat;
+        btn.className = active
+          ? 'cat-btn px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap bg-sky-500 text-slate-950'
+          : 'cat-btn px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#121826] text-slate-300 border border-[#1f293d]';
+      });
+      renderLinks();
+    }
+
+    function renderLinks() {
+      const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+      const filtered = links.filter(l => {
+        const matchCat = currentCat === 'ALL' || l.cat === currentCat;
+        const matchQ = !q || l.title.toLowerCase().includes(q) || (l.desc || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('total-badge').textContent = `${links.length} Link`;
+      const container = document.getElementById('links-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center rounded-2xl bg-[#121826] border border-[#1f293d] text-xs text-slate-400">Tidak ada link yang cocok.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(l => {
+        const b = catBadge(l.cat);
+        return `
+          <div class="p-3 rounded-2xl bg-[#121826] border border-[#1f293d] flex items-center justify-between gap-2.5">
+            <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="min-w-0 flex-1 block">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] px-1.5 py-0.5 rounded border font-semibold ${b.cls}">${b.label}</span>
+                <span class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(l.title)}</span>
+              </div>
+              ${l.desc ? `<p class="text-[11px] text-slate-400 mt-0.5 truncate">${escapeHtml(l.desc)}</p>` : ''}
+            </a>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="copyUrl('${escapeHtml(l.url)}', '${escapeHtml(l.title)}')" class="px-2.5 py-1.5 rounded-lg bg-[#0b0f17] hover:bg-[#1a2234] border border-[#2a364f] text-[11px] text-slate-300">Salin</button>
+              <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-[11px] font-semibold text-sky-300">Buka &nearr;</a>
+              ${l.custom ? `<button onclick="deleteLink('${escapeHtml(l.id)}')" class="px-2 py-1.5 rounded-lg bg-[#0b0f17] border border-[#2a364f] text-[11px] text-rose-300">&times;</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleAddForm() {
+      document.getElementById('add-form').classList.toggle('hidden');
+    }
+
+    function addLink(e) {
+      e.preventDefault();
+      const cat = document.getElementById('new-cat').value;
+      const title = document.getElementById('new-title').value.trim();
+      const url = document.getElementById('new-url').value.trim();
+      const desc = document.getElementById('new-desc').value.trim();
+      if (!title || !url) return;
+      links.unshift({ id: 'C' + Date.now(), cat, title, url, desc, custom: true });
+      safeSet(STORAGE_KEY, links);
+      document.getElementById('add-form').reset();
+      document.getElementById('add-form').classList.add('hidden');
+      renderLinks();
+      showToast(`Link "${title}" ditambahkan!`);
+    }
+
+    function deleteLink(id) {
+      links = links.filter(l => l.id !== id);
+      safeSet(STORAGE_KEY, links);
+      renderLinks();
+      showToast('Link dihapus.');
+    }
+
+    function copyBackupJson() {
+      copyUrl(JSON.stringify(links, null, 2), 'Backup JSON');
+    }
+
+    function resetDefaultLinks() {
+      links = [...DEFAULT_LINKS];
+      safeSet(STORAGE_KEY, links);
+      renderLinks();
+      showToast('Daftar link dikembalikan ke bawaan.');
+    }
+
+    function downloadHtmlFile() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'links.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+      showToast('File links.html diunduh!');
+    }
+
+    renderLinks();
+  </script>
+</body>
+</html>
