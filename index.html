@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STARK HUB v8 — JARVIS · FRIDAY · VERONICA · EDITH</title>
+  <title>STARK HUB v9 — JARVIS · FRIDAY · VERONICA · EDITH</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -43,7 +43,7 @@
         <div class="flex items-center gap-2 flex-wrap">
           <span id="sync-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400"></span>
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">STARK HUB</h1>
-          <span id="sync-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-medium">v8 · Live Sync</span>
+          <span id="sync-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-medium">v9 · Live Sync</span>
         </div>
         <p class="text-xs text-slate-400 mt-0.5">Chandra Aldofa (1023809 · MADSAP) — Bridge STARK CORE</p>
       </div>
@@ -392,13 +392,13 @@
         ]
       },
       schedule: [
-        { day: 'Minggu, 29 Nov', shift: 'Presenter (11:00)', rest: '16:00 WIB', note: '' },
-        { day: 'Senin, 30 Nov', shift: 'Service (14:00)', rest: '16:00 WIB', note: 'Tukar dengan Aisyah' },
-        { day: 'Selasa, 1 Des (Hari Ini)', shift: 'Service (16:00)', rest: '17:00 WIB', note: 'Auto SmartBreak 17:00', highlight: true },
-        { day: 'Rabu, 2 Des (Besok)', shift: 'Libur', rest: '-', note: '' },
-        { day: 'Kamis, 3 Des', shift: 'Service (09:00)', rest: '13:00 WIB', note: '' },
-        { day: 'Jumat, 4 Des', shift: 'Presenter (16:00)', rest: '17:00 WIB', note: '' },
-        { day: 'Sabtu, 5 Des', shift: 'Presenter (11:00)', rest: '16:00 WIB', note: '' }
+        { iso: '2026-11-29', day: 'Minggu, 29 Nov', shift: 'Presenter (11:00)', rest: '16:00 WIB', note: '' },
+        { iso: '2026-11-30', day: 'Senin, 30 Nov', shift: 'Service (14:00)', rest: '16:00 WIB', note: 'Tukar dengan Aisyah' },
+        { iso: '2026-12-01', day: 'Selasa, 1 Des', shift: 'Service (16:00)', rest: '17:00 WIB', note: '' },
+        { iso: '2026-12-02', day: 'Rabu, 2 Des', shift: 'Libur', rest: '-', note: '' },
+        { iso: '2026-12-03', day: 'Kamis, 3 Des', shift: 'Service (09:00)', rest: '13:00 WIB', note: '' },
+        { iso: '2026-12-04', day: 'Jumat, 4 Des', shift: 'Presenter (16:00)', rest: '17:00 WIB', note: '' },
+        { iso: '2026-12-05', day: 'Sabtu, 5 Des', shift: 'Presenter (11:00)', rest: '16:00 WIB', note: '' }
       ],
       links: [
         { name: 'STARK CORE (Hub Utama)', url: 'https://docs.google.com/spreadsheets/d/1-9H5FMpbqsbBh9wUEApaafMPqfmwcmNuC7huOTjPgpk/edit?usp=drivesdk' },
@@ -759,7 +759,7 @@
           statusEl.textContent = `Status: Live Sync aktif (${count} indikator ditarik dari STARK CORE).`;
         }
       } catch (err) {
-        badge.textContent = 'v8 · Preview';
+        badge.textContent = 'v9 · Preview';
         statusEl.textContent = 'Status: Preview sandbox (berjalan live penuh saat dibuka di GitHub Pages).';
       }
     }
@@ -898,11 +898,23 @@
       showToast(`Catatan ${id} dihapus.`);
     }
 
+    function getJakartaIso(offsetDays) {
+      const now = new Date(Date.now() + offsetDays * 86400000);
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+    }
+
     function renderScheduleAndLinks() {
-      document.getElementById('schedule-list').innerHTML = DEFAULT_DATA.schedule.map(item => `
-        <div class="py-2.5 flex items-center justify-between gap-3 ${item.highlight ? 'bg-sky-500/5 -mx-2 px-2 rounded-lg' : ''}">
+      const todayIso = getJakartaIso(0);
+      const tomorrowIso = getJakartaIso(1);
+      document.getElementById('schedule-list').innerHTML = DEFAULT_DATA.schedule.map(item => {
+        const isToday = item.iso === todayIso;
+        const isTomorrow = item.iso === tomorrowIso;
+        const isPast = item.iso < todayIso;
+        const label = isToday ? `${item.day} (Hari Ini)` : (isTomorrow ? `${item.day} (Besok)` : item.day);
+        return `
+        <div class="py-2.5 flex items-center justify-between gap-3 ${isToday ? 'bg-sky-500/10 -mx-2 px-2 rounded-lg border border-sky-500/25' : ''} ${isPast ? 'opacity-55' : ''}">
           <div>
-            <p class="text-xs font-semibold ${item.highlight ? 'text-sky-300' : 'text-white'}">${escapeHtml(item.day)}</p>
+            <p class="text-xs font-semibold ${isToday ? 'text-sky-300' : (isTomorrow ? 'text-amber-300' : 'text-white')}">${escapeHtml(label)}</p>
             ${item.note ? `<p class="text-[11px] text-slate-400">${escapeHtml(item.note)}</p>` : ''}
           </div>
           <div class="text-right">
@@ -910,7 +922,8 @@
             <p class="text-[11px] text-slate-400">Istirahat: ${escapeHtml(item.rest)}</p>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       document.getElementById('links-list').innerHTML = DEFAULT_DATA.links.map(l => `
         <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[#0b0f17] hover:bg-[#1a2234] border border-[#1f293d] flex items-center justify-between gap-2 transition">
